@@ -111,9 +111,9 @@ label forest_scene:
 
 ## 🔗 Links
 
-- [GitHub Repository](https://github.com/your-repo/RenPyDynamicAmbient)
-- [Release Notes v2.0.0](https://github.com/your-repo/RenPyDynamicAmbient/releases/tag/v2.0.0)
-- [Issue Tracker](https://github.com/your-repo/RenPyDynamicAmbient/issues)
+- [GitHub Repository](https://github.com/ElysiumTeamDevelopment/RenPyDynamicAmbient)
+- [Release Notes v2.0.0](https://github.com/ElysiumTeamDevelopment/RenPyDynamicAmbient/releases/tag/v2.0.0)
+- [Issue Tracker](https://github.com/ElysiumTeamDevelopment/RenPyDynamicAmbient/issues)
 
 ---
 
