@@ -163,17 +163,17 @@ Paths are relative to the `game/` directory.
 
 ## Supported Audio Formats
 
-| Format | Extension | Recommended |
-|--------|-----------|-------------|
-| Ogg Vorbis | .ogg | ✅ Yes |
-| MP3 | .mp3 | ⚠️ Theme only |
-| WAV | .wav | ❌ No (large files) |
-| FLAC | .flac | ⚠️ If needed |
+Any format supported by Ren'Py works:
 
-OGG is recommended for:
-- Smaller file sizes
-- Better looping support
-- Cross-platform compatibility
+| Format | Extension | Notes |
+|--------|-----------|-------|
+| Ogg Vorbis | .ogg | Recommended (small size, good looping) |
+| MP3 | .mp3 | Works fine |
+| WAV | .wav | Large files, but works |
+| FLAC | .flac | Lossless, larger files |
+| OPUS | .opus | Modern, efficient |
+
+Use whatever format you have — the system doesn't care.
 
 ---
 

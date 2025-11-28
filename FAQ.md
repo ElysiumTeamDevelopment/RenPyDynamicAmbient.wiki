@@ -55,11 +55,10 @@ More tracks = more CPU/memory usage.
 
 ### What audio formats are supported?
 
-- **OGG Vorbis** — Recommended for all ambient
-- **MP3** — Acceptable for main theme
-- **WAV** — Not recommended (large files)
+Any format that Ren'Py supports:
+- OGG, MP3, WAV, FLAC, OPUS
 
-OGG provides best balance of quality, size, and looping support.
+Use whatever you have. OGG is recommended for smaller file sizes, but any format works fine.
 
 ---
 
