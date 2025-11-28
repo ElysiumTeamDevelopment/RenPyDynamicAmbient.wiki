@@ -4,8 +4,22 @@ A complete working demo project is included to help you understand how the Dynam
 
 ---
 
-## Location
+## Download
 
+### Option A: Download Release
+
+1. Go to [Releases](https://github.com/ElysiumTeamDevelopment/RenPyDynamicAmbient/releases)
+2. Download the latest release archive
+3. Extract the archive
+4. Demo project is in `example/RPDA_Demo_Project/`
+
+### Option B: Clone Repository
+
+```bash
+git clone https://github.com/ElysiumTeamDevelopment/RenPyDynamicAmbient.git
+```
+
+Demo project location:
 ```
 RenPyDynamicAmbient/
 └── example/
