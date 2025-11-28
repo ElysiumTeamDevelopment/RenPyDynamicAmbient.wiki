@@ -3,7 +3,7 @@
 A flexible dynamic ambient audio management system for Ren'Py 8.4+ that allows playing multiple audio tracks simultaneously with configurable randomness, volume, smooth transitions, and complex audio scene arrangements.
 
 **Current Version:** 2.0.0  
-**CDS Version:** 8.5.0  
+**CDS Version:** Ren'Py 8.5.0+  
 **License:** MIT
 
 ---
@@ -31,6 +31,7 @@ The Dynamic Ambient System transforms how you handle background audio in Ren'Py 
 - [[Installation]] — How to install and configure the system
 - [[Quick-Start]] — Get up and running in 5 minutes
 - [[Project-Structure]] — Understanding the file layout
+- [[Demo-Project]] — Running the included demo
 
 ### Core Concepts
 - [[Track-Types]] — Mandatory vs Random tracks explained

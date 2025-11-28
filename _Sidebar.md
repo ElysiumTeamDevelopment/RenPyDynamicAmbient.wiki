@@ -6,6 +6,7 @@
 - [[Installation]]
 - [[Quick-Start]]
 - [[Project-Structure]]
+- [[Demo-Project]]
 
 ### Core Concepts
 - [[Track-Types]]
