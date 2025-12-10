@@ -122,7 +122,13 @@ defaults:
   fade_in: 2.0
   fade_out: 2.0
 
-tracks:
+music:
+  forest_bgm:
+    file: "audio/forest_bgm.ogg"
+    type: "mandatory"
+    volume: 0.5
+
+ambient:
   # This track plays continuously (mandatory)
   forest_base:
     file: "audio/forest_base.ogg"
@@ -164,6 +170,7 @@ Open `game/arrangements.yaml` and define your audio scene:
 arrangements:
   forest:
     tracks:
+      forest_bgm: { volume: 0.5 }
       forest_base: { volume: 0.6 }
       birds: { volume: 0.5 }
       wind: { volume: 0.4 }

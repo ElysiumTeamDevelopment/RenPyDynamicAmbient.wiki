@@ -83,6 +83,28 @@ $ ambient.stop_ambient(False)      # Immediate stop
 
 ---
 
+### stop_category()
+
+Stops tracks of a specific category (music or ambient).
+
+```python
+ambient.stop_category(category, fade_out=True)
+```
+
+**Parameters:**
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `category` | str | — | "music" or "ambient" |
+| `fade_out` | bool | True | Smooth fade out |
+
+**Example:**
+```renpy
+$ ambient.stop_category("music")
+$ ambient.stop_category("ambient", fade_out=False)
+```
+
+---
+
 ### start_ambient()
 
 Starts the ambient system without main theme.
@@ -164,22 +186,24 @@ $ ambient.set_layer("storm", active=True, fade_time=3.0)
 Sets the master volume multiplier.
 
 ```python
-ambient.set_base_volume(volume)
+ambient.set_base_volume(volume, category=None)
 ```
 
 **Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `volume` | float | Volume level (0.0-1.0) |
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `volume` | float | — | Volume level (0.0-1.0) |
+| `category` | str | None | "music", "ambient", or None (both) |
 
 **Behavior:**
-- Updates all track target volumes
+- Updates track target volumes for specified category
 - Changes apply smoothly via fade system
 
 **Example:**
 ```renpy
-$ ambient.set_base_volume(0.5)   # 50% volume
-$ ambient.set_base_volume(1.0)   # Full volume
+$ ambient.set_base_volume(0.5)           # Sets global multiplier
+$ ambient.set_base_volume(0.8, "music")  # Sets music volume
+$ ambient.set_base_volume(1.0, "ambient") # Sets ambient volume
 ```
 
 ---
@@ -287,6 +311,7 @@ ambient.configure_track(
     track_id,
     filename=None,
     track_type="random",
+    category="ambient",
     volume=1.0,
     play_chance=0.5,
     min_duration=30,
@@ -294,6 +319,11 @@ ambient.configure_track(
     fade_in_time=3.0,
     fade_out_time=3.0
 )
+```
+
+**Parameters:**
+(See audio_assets.yaml documentation for parameter details)
+- `category`: "music" or "ambient" (default: "ambient")
 ```
 
 **Note:** Prefer YAML configuration. Use this for dynamic track creation.

@@ -57,27 +57,32 @@ $ ambient.play_arrangement("forest_night", fade_time=5.0)
 
 ### ambient stop
 
-Stop the ambient system.
+Stop the ambient system or a specific category.
 
 ```renpy
 ambient stop
 ambient stop fade <seconds>
+ambient stop <category>
+ambient stop <category> fade <seconds>
 ```
 
 **Parameters:**
-- `fade` — Optional (currently uses track fade times)
+- `category` — Optional: `"music"` or `"ambient"`. If omitted, stops everything.
+- `fade` — Optional fade time override.
 
 **Examples:**
 ```renpy
-ambient stop
-ambient stop fade 3.0
+ambient stop                    # Stop everything
+ambient stop fade 3.0           # Stop everything with 3s fade
+ambient stop music              # Stop only music
+ambient stop ambient fade 2.0   # Stop only ambient sounds
 ```
-
-**Note:** The `fade` parameter sets intent but actual fade uses track-defined times.
 
 **Equivalent Python:**
 ```renpy
 $ ambient.stop_ambient(fade_out=True)
+$ ambient.stop_category("music")
+$ ambient.stop_category("ambient", fade_out=True)
 ```
 
 ---
@@ -115,25 +120,29 @@ $ ambient.set_layer("rain", False, fade_time=2.0)
 
 ### ambient volume
 
-Set the master volume.
+Set the master volume or category volume.
 
 ```renpy
 ambient volume <float>
+ambient volume <category> <float>
 ```
 
 **Parameters:**
+- `category` — Optional: `"music"` or `"ambient"`.
 - `float` — Volume level (0.0 to 1.0)
 
 **Examples:**
 ```renpy
-ambient volume 0.5
-ambient volume 0.8
-ambient volume 0.0    # Mute
+ambient volume 0.5          # Set global multiplier
+ambient volume music 0.8    # Set music base volume
+ambient volume ambient 1.0  # Set ambient base volume
 ```
 
 **Equivalent Python:**
 ```renpy
-$ ambient.set_base_volume(0.5)
+$ ambient.set_base_volume(0.5)           # Sets both
+$ ambient.set_base_volume(0.8, "music")  # Sets music only
+$ ambient.set_base_volume(1.0, "ambient") # Sets ambient only
 ```
 
 ---

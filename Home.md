@@ -15,6 +15,7 @@ The Dynamic Ambient System transforms how you handle background audio in Ren'Py 
 ### Key Capabilities
 
 - **Multi-track playback** — Play multiple audio tracks simultaneously on separate channels
+- **Independent Control** — Separate channels and mixers for Music and Ambient sounds
 - **Track types** — Mandatory (always playing) and Random (probability-based) tracks
 - **Smooth transitions** — All volume changes use configurable fade in/out
 - **Arrangement system** — Define complex audio scenes with layers
@@ -67,7 +68,13 @@ The Dynamic Ambient System transforms how you handle background audio in Ren'Py 
 **YAML Configuration:**
 ```yaml
 # audio_assets.yaml
-tracks:
+# audio_assets.yaml
+music:
+  bgm_forest:
+    file: "music/forest_theme.ogg"
+    type: "mandatory"
+
+ambient:
   forest_base:
     file: "audio/forest_ambient.ogg"
     type: "mandatory"

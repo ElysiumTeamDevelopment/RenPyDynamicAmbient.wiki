@@ -19,11 +19,17 @@ defaults:
   fade_in: 2.0
   fade_out: 2.0
 
-tracks:
-  track_id:
-    file: "audio/filename.ogg"
+music:
+  track_id_1:
+    file: "audio/music_track.ogg"
     type: "mandatory"
     volume: 0.6
+
+ambient:
+  track_id_2:
+    file: "audio/wind_loop.ogg"
+    type: "mandatory"
+    volume: 0.5
     # ... more parameters
 
 main_theme:
@@ -50,15 +56,29 @@ Currently supported defaults:
 - `fade_in`
 - `fade_out`
 
-### tracks (Required)
+### music (Required for music tracks)
 
-Dictionary of track definitions:
+Dictionary of music tracks. These play on the **Music** mixer and channels.
 
 ```yaml
-tracks:
-  unique_track_id:
-    # Track configuration
+music:
+  bgm_forest:
+    file: "music/forest_theme.ogg"
+    # ...
 ```
+
+### ambient (Required for ambient tracks)
+
+Dictionary of ambient tracks. These play on the **Ambient** mixer and channels.
+
+```yaml
+ambient:
+  wind_loop:
+    file: "sfx/wind.ogg"
+    # ...
+```
+
+*(Note: The old `tracks` key is deprecated but supported for backward compatibility as ambient tracks.)*
 
 ### main_theme (Optional)
 
@@ -96,7 +116,7 @@ Main menu theme configuration. See [[Main-Theme]].
 
 ### Mandatory Track
 ```yaml
-tracks:
+ambient:
   ambient_base:
     file: "audio/base_loop.ogg"
     type: "mandatory"
@@ -107,7 +127,7 @@ tracks:
 
 ### Random Track
 ```yaml
-tracks:
+ambient:
   bird_calls:
     file: "audio/birds.ogg"
     type: "random"
@@ -125,7 +145,7 @@ tracks:
 Specify multiple files for variety:
 
 ```yaml
-tracks:
+ambient:
   footsteps:
     files:                    # Note: 'files' not 'file'
       - "audio/step1.ogg"
@@ -175,7 +195,22 @@ defaults:
   fade_in: 2.0
   fade_out: 2.0
 
-tracks:
+music:
+  forest_bgm:
+    file: "music/forest_theme.ogg"
+    type: "mandatory"
+    volume: 0.5
+    fade_in: 5.0
+    fade_out: 5.0
+
+  battle_bgm:
+    file: "music/battle_theme.ogg"
+    type: "mandatory"
+    volume: 0.6
+    fade_in: 1.0
+    fade_out: 2.0
+
+ambient:
   # === MANDATORY TRACKS ===
   
   forest_base:
@@ -223,26 +258,6 @@ tracks:
     interval: [45, 120]
     fade_in: 1.0
     fade_out: 2.0
-
-  car_horn:
-    files:
-      - "audio/horn1.ogg"
-      - "audio/horn2.ogg"
-    type: "random"
-    volume: 0.3
-    chance: 0.3
-    interval: [5, 15]
-    fade_in: 0.5
-    fade_out: 0.5
-
-  distant_siren:
-    file: "audio/siren.ogg"
-    type: "random"
-    volume: 0.4
-    chance: 0.1
-    interval: [30, 60]
-    fade_in: 2.0
-    fade_out: 3.0
 
 # === MAIN THEME ===
 

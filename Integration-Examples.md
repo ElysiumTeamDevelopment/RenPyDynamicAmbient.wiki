@@ -305,27 +305,47 @@ label enter_office:
 
 ## Dialogue Volume Ducking
 
-### Automatic Ducking
+### Category-Based Ducking (Recommended)
+
+Duck only ambient sounds while keeping music at full volume (or vice versa).
 
 ```renpy
 init python:
-    original_volume = 0.7
-    
-    def duck_ambient():
-        global original_volume
-        original_volume = ambient.base_volume
-        ambient.set_base_volume(original_volume * 0.5)
-    
-    def restore_ambient():
-        ambient.set_base_volume(original_volume)
+    original_ambient_vol = 0.7
+
+    def duck_ambient_only():
+        global original_ambient_vol
+        # Store current ambient base volume
+        original_ambient_vol = ambient.base_volume_ambient
+        # Duck ONLY ambient sounds (wind, birds, etc.)
+        ambient.set_base_volume(original_ambient_vol * 0.4, "ambient")
+
+    def restore_ambient_only():
+        ambient.set_base_volume(original_ambient_vol, "ambient")
 
 label important_dialogue:
-    $ duck_ambient()
+    $ duck_ambient_only()
     
     voice "audio/voice/important_line.ogg"
-    "This is a very important line of dialogue."
+    "This line is heard clearly over the quiet wind."
     
-    $ restore_ambient()
+    $ restore_ambient_only()
+```
+
+### Global Ducking
+
+Duck everything (Music + Ambient).
+
+```renpy
+init python:
+    original_volume_mult = 1.0
+    
+    def duck_all():
+        # Duck EVERYTHING (Music and Ambient)
+        ambient.set_base_volume(0.3)
+    
+    def restore_all():
+        ambient.set_base_volume(1.0)
 ```
 
 ### Character-Based Ducking
@@ -334,9 +354,10 @@ label important_dialogue:
 init python:
     def character_callback(event, interact=True, **kwargs):
         if event == "begin":
-            ambient.set_base_volume(0.4)
+            # Duck ambient only when this character speaks
+            ambient.set_base_volume(0.4, "ambient")
         elif event == "end":
-            ambient.set_base_volume(0.7)
+            ambient.set_base_volume(0.7, "ambient")
 
 define narrator = Character(None, callback=character_callback)
 ```
